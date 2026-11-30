@@ -1,2 +1,2 @@
 A terminal-based 2048 game made using python, with the rich library used as a UI wrapper.
-The hint/AI move feature logic resides in bestMove.py and uses 
+The hint/AI move feature logic resides in bestMove.py and uses Expectiminimax, with the heuristic used for board evaluation being based on a Snake pattern, which encourages good boards patterns in a simple manner
