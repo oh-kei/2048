@@ -11,4 +11,5 @@ gameDriver.py handles terminal input, and rich UI rendering.\
 bestMove.py contains hint/AI move feature logic, using Expectiminimax, with the heuristic used for board evaluation being based on a Snake pattern, which encourages good boards patterns in a simple manner. The model is also offline, meaning no credentials are needed.\
 Change MAX_DEPTH to 5 for a higher accuracy, but slower AI suggestion. With testing it increased accuracy from 67% winrate to 100%, but avg time per move from 0.05s->0.36s
 ## assumptions
-Assumptions: we spawn anywhere from 2 - (BOARD_SIZE * 2) 2's initially, a new tile only spawns after a move that changes the board, the game is won once any tile reaches 2048.
+Assumptions: we spawn anywhere from 2 - (BOARD_SIZE * 2) 2's initially, a new tile only spawns after a move that changes the board, the game is won once any tile reaches 2048.\
+The AI move makes the move for you, rather than just suggesting it. This is so players can more easily get out of sticky situations, by simply holding down H.
