@@ -4,8 +4,9 @@ TARGET = 2048
 
 def generate_board():
     board = [[None for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
-    spawn_tile(board)
-    spawn_tile(board)
+    cells = [(i, j) for i in range(BOARD_SIZE) for j in range(BOARD_SIZE)]
+    for i, j in random.sample(cells, random.randint(2, BOARD_SIZE * 2)):
+        board[i][j] = 2
     return board
 
 def display_board(board):

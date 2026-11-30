@@ -19,10 +19,11 @@ MAX_DEPTH = 3
 IDEAL_BOARD = [[1,2,4,8],
                [128,64,32,16],
                [256,512,1024,2048],
-               [32798,16384,8192,4096]]
+               [32768,16384,8192,4096]]
 #used to calculate how good our current board state is
 #this is only a heuristic, but tries to encourage good 'game patterns'
-#we prioritise a snake pattern, as ...
+#we prioritise a snake pattern, as this allows for the largest tile to be in a corner, 
+# and the rest of the board to be filled in a way that allows for easy merges
 def evaluate(board):
     score =0
     empty_tiles=0
