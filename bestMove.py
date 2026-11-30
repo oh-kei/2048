@@ -15,7 +15,7 @@ MOVES = {
     "right": move_right,
 }
 
-MAX_DEPTH = 3
+MAX_DEPTH = 4
 IDEAL_BOARD = [[1,2,4,8],
                [128,64,32,16],
                [256,512,1024,2048],
