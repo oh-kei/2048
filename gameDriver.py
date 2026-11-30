@@ -26,7 +26,7 @@ TILE_STYLES = {
 }
 
 
-def render_board(board, hint=None, status=None):
+def render_board(board, status=None):
     table = Table(show_header=False, box=None, padding=(0, 1))
     for _ in range(gl.BOARD_SIZE):
         table.add_column(justify="center", width=7)
@@ -38,9 +38,8 @@ def render_board(board, hint=None, status=None):
             cells.append(Text(f"\n{label}\n", style=style))
         table.add_row(*cells)
 
-    hint_status = f"Hint: {hint.upper()}" if hint else status
     return Group(
-        Text(hint_status if hint_status else " "),
+        Text(status if status else " "),
         Panel(table, title="2048", expand=False),
         Text("WASD/Arrows: Move"),
         Text("H: AI Suggestion | R: Reset | Q: Quit"),
@@ -49,12 +48,11 @@ def render_board(board, hint=None, status=None):
 
 def main():
     board = gl.generate_board()
-    hint = None
     status = None
 
-    with Live(render_board(board, hint=hint, status=status), console=console, auto_refresh=False) as live:
+    with Live(render_board(board, status=status), console=console, auto_refresh=False) as live:
         while True:
-            live.update(render_board(board, hint=hint, status=status), refresh=True)
+            live.update(render_board(board, status=status), refresh=True)
             status = None
 
             if gl.has_won(board):
@@ -69,25 +67,13 @@ def main():
                 break
             if key in ("r", "R"):
                 board = gl.generate_board()
-                hint = None
                 status = "board reset"
                 continue
             if key in ("h", "H"):
                 suggested_move = bm.hint(board)
-                if suggested_move:
-                    before = [row[:] for row in board]
-                    {
-                        "up": gl.move_up,
-                        "down": gl.move_down,
-                        "left": gl.move_left,
-                        "right": gl.move_right,
-                    }[suggested_move](board)
-                    if board != before:
-                        gl.spawn_tile(board)
-                        hint = None
-                        status = f"AI Suggestion: moved {suggested_move.upper()}"
-                else:
-                    status = "no valid moves available"
+                bm.MOVES[suggested_move](board)
+                gl.spawn_tile(board)
+                status = f"moved {suggested_move.lower()}"   
                 continue
 
             move_fn = None
@@ -107,7 +93,6 @@ def main():
             move_fn(board)
             if board != before:
                 gl.spawn_tile(board)
-                hint = None
 
 
 if __name__ == "__main__":
