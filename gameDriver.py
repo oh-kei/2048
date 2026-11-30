@@ -43,7 +43,7 @@ def render_board(board, hint=None, status=None):
         Text(hint_status if hint_status else " "),
         Panel(table, title="2048", expand=False),
         Text("WASD/Arrows: Move"),
-        Text("H: Hint | R: Reset | Q: Quit"),
+        Text("H: AI Suggestion | R: Reset | Q: Quit"),
     )
 
 
@@ -61,7 +61,7 @@ def main():
                 console.print("[bold green]Congrats![/bold green]")
                 break
             if gl.has_lost(board):
-                console.print("[bold red]unlucky! no moves left.[/bold red]")
+                console.print("[bold red]Unlucky... no moves left.[/bold red]")
                 break
 
             key = readchar.readkey()
@@ -85,7 +85,7 @@ def main():
                     if board != before:
                         gl.spawn_tile(board)
                         hint = None
-                        status = "hint move applied"
+                        status = f"AI Suggestion: moved {suggested_move.upper()}"
                 else:
                     status = "no valid moves available"
                 continue

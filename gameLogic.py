@@ -65,9 +65,9 @@ def move_right(board):
 #rather than rewriting code, we can note that transposing our array and performing a left move
 #then transposing again yields the same result, and keeps all logic in the move_left function
 def move_up(board):
-    board[:] = [list(col) for col in zip(*board)]
+    transpose(board)
     move_left(board)
-    board[:] = [list(col) for col in zip(*board)]
+    transpose(board)
     return board
 
 #a similar concept here, we simply flip the board and move down, which is the same as moving up
@@ -117,33 +117,3 @@ def has_lost(board):
     # the user loses if there are no free tiles and no possible up/down/left/right merges
     return True
 
-''' implemented in ui component
-def main():
-    board=generate_board()
-    #while there are valid moves continue
-    while not(has_lost(board)):
-        display_board(board)
-        if has_won(board):
-            print("congrats!")
-            break
-        if has_lost(board):
-            print("unlucky!")
-            break
-        move = input("enter w/a/s/d or use the arrow keys to move up/left/down/right respectively: ")
-        before = [row[:] for row in board]
-        if (move == "w" or move == "W"):
-            move_up(board)
-        elif (move == "a" or move == "A"):
-            move_left(board)
-        elif (move == "s" or move == "S"):
-            move_down(board)
-        elif (move == "d" or move == "D"):
-            move_right(board)
-        else:
-            print("incorrect input, try again")
-        #only if the board changes between iterations do we spawn a random tile
-        if (board!=before):
-            spawn_tile(board)     
-if __name__ == "__main__":
-    main()
-'''
